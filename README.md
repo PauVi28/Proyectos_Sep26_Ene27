@@ -1,3 +1,4 @@
+# Proyectos_Sep26_Ene27
 # Conecta 4 - Proyecto Integrador
 
 - **Carrera:** Ingeniería en Inteligencia Artificial, primer semestre
@@ -166,4 +167,4 @@ La estructura del menú y del juego (pantallas, botones, tablero y funcionamient
 Licencia
 
 Este proyecto se distribuye bajo la Licencia MIT (código abierto). Cualquier persona puede usar, copiar y modificar el código, siempre que se mantenga el aviso de autoría. El texto completo está en el archivo LICENSE.
-# Proyectos_Sep26_Ene27
+
