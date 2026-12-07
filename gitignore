@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+venv/
+.venv/
+*.exe
+*.o
+*.obj
+build/
+cmake-build-debug/
+.vscode/
+.idea/
+desktop.ini
+Thumbs.db
+.DS_Store
+.env
