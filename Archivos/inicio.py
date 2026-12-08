@@ -13,7 +13,6 @@ Las esperas de red (aceptar, conectar, intercambiar nombres) se hacen en un hilo
 y el resultado llega por una cola que la ventana revisa cada 100 ms, para que no se
 congele.
 """
-
 import os
 import queue
 import threading
@@ -24,10 +23,8 @@ import client
 import server
 from interfaz import (COLOR_FONDO, COLOR_PANEL, COLOR_TEXTO, COLOR_TENUE, COLOR_MARCO,
                       COLOR_ORO, COLOR_OK, COLOR_MAL, COLOR_APUNTAR, BotonPlano)
-
 LARGO_MAX_NOMBRE = 14
 ARCHIVO_NOMBRE = os.path.join(os.path.expanduser("~"), ".batalla_naval_nombre")
-
 
 def leer_nombre_guardado():
     try:
@@ -36,14 +33,12 @@ def leer_nombre_guardado():
     except OSError:
         return ""
 
-
 def guardar_nombre(nombre):
     try:
         with open(ARCHIVO_NOMBRE, "w", encoding="utf-8") as archivo:
             archivo.write(nombre)
     except OSError:
         pass  # no es grave: solo no se recordará el nombre
-
 
 def puerto_valido(texto):
     """Devuelve el puerto como número, o None si no es válido (1024 a 65535)."""
@@ -53,7 +48,6 @@ def puerto_valido(texto):
     if texto.isdigit() and 1024 <= int(texto) <= 65535:
         return int(texto)
     return None
-
 
 def intercambiar_nombres(conexion, mi_nombre):
     """Cada jugador envía su nombre y lee el del otro. Devuelve el nombre, o None si falla."""
@@ -68,7 +62,6 @@ def intercambiar_nombres(conexion, mi_nombre):
         return None
     nombre = str(mensaje.get("nombre", "")).strip()[:LARGO_MAX_NOMBRE]
     return nombre or "Rival"
-
 
 class Inicio:
     def __init__(self):
@@ -120,9 +113,7 @@ class Inicio:
         self.root.lift()
         self.root.focus_force()
         self.id_cola = self.root.after(100, self.revisar_cola)
-
     # ---------------- Utilidades de pantalla ----------------
-
     def limpiar(self):
         for hijo in self.zona.winfo_children():
             hijo.destroy()
@@ -156,9 +147,7 @@ class Inicio:
         self.lbl_mensaje = tk.Label(self.zona, text="", font=self.f_normal, fg=COLOR_MAL,
                                     bg=COLOR_FONDO, wraplength=420, justify="center")
         self.lbl_mensaje.pack(pady=(8, 0))
-
     # ---------------- Pantalla 1: principal ----------------
-
     def pantalla_principal(self):
         self.limpiar()
         self.etiqueta("Nombre del jugador", self.f_titulo)
@@ -197,9 +186,7 @@ class Inicio:
             self.pantalla_crear()
         else:
             self.pantalla_unirse()
-
     # ---------------- Pantalla 2: crear partida (Jugador 1) ----------------
-
     def pantalla_crear(self):
         self.limpiar()
         self.etiqueta("Crear partida en red", self.f_titulo)
@@ -243,9 +230,7 @@ class Inicio:
             return
         self.cola.put(("listo", {"modo": "red", "conexion": conexion, "soy_anfitrion": True,
                                  "nombre": self.nombre, "nombre_rival": rival}))
-
     # ---------------- Pantalla 3: unirse a partida (Jugador 2) ----------------
-
     def pantalla_unirse(self):
         self.limpiar()
         self.etiqueta("Unirse a una partida", self.f_titulo)
@@ -289,9 +274,7 @@ class Inicio:
             return
         self.cola.put(("listo", {"modo": "red", "conexion": conexion, "soy_anfitrion": False,
                                  "nombre": self.nombre, "nombre_rival": rival}))
-
     # ---------------- Cola, volver y salir ----------------
-
     def revisar_cola(self):
         try:
             while True:
@@ -339,7 +322,6 @@ class Inicio:
             self.cancelar.set()
         self.resultado = None
         self.cerrar_ventana()
-
 
 def mostrar():
     """Abre la ventana de inicio y espera la elección del jugador (None = salir)."""
