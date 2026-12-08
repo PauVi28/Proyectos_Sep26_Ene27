@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """juego.py
-
 Punto de entrada de Batalla Naval. Se abre con doble clic o con:
 
     python juego.py
@@ -10,7 +9,6 @@ Todo se maneja con ventanas (no hace falta la terminal):
      (contra la CPU, crear partida en red o unirse a una).
   2) Ventana del juego (interfaz.py). Al cerrarla se vuelve al inicio.
 """
-
 import os
 import sys
 
@@ -31,7 +29,6 @@ except ImportError as error:
     print(mensaje)
     raise SystemExit(1)
 
-
 def main():
     while True:
         eleccion = inicio.mostrar()
@@ -39,7 +36,6 @@ def main():
             return
         interfaz.abrir_ventana(eleccion["modo"], eleccion["conexion"], eleccion["soy_anfitrion"],
                                eleccion["nombre"], eleccion["nombre_rival"])
-
 
 if __name__ == "__main__":
     try:
