@@ -1,129 +1,115 @@
-# Batalla Naval (Python)
+# Batalla Naval
 
-Juego de Batalla Naval en tablero de 10x10. El menú y la conexión de red (IP y puerto) se manejan por **terminal**, y la partida se juega en una **ventana gráfica** (tkinter) donde cada jugador coloca sus barcos con el mouse y dispara haciendo clic. La ventana tiene logo animado, efectos de sonido, animaciones de disparo, explosión y salpicadura, paneles con el estado de cada flota y estadísticas de puntería.
+Juego de Batalla Naval en Python con ventana gráfica (tkinter) y sonido. Se puede jugar en **modo local** (jugador contra la CPU) o en **modo en red** entre dos computadoras (sockets TCP). El menú y la conexión (IP y puerto) se manejan por terminal; la partida se ve en una ventana.
 
-Modos de juego: **local** (contra la CPU) y **en red** (Jugador 1 vs Jugador 2 por TCP).
+**Equipo:** César Alcocer, Víctor Páez y José Cañizares.
 
-> **Aviso: proyecto generado con inteligencia artificial.** El código de este juego (la lógica, la red, la interfaz gráfica, los efectos de sonido y el reproductor de música), así como este README, fue generado con **Claude (Anthropic)**, una herramienta de IA. El equipo definió qué quería, probó el juego, pidió las correcciones y decidió los cambios. Ver el detalle en **Créditos**.
+## Estado del proyecto
 
-## Equipo
-
-| Integrante | Rol |
+| Parte | Estado |
 |---|---|
-| [Nombre 1] | [Rol] |
-| [Nombre 2] | [Rol] |
-| [Nombre 3] | [Rol] |
+| Lógica del juego (`game_logic.py`) | Lista |
+| Modo local contra la CPU | Listo |
+| Modo en red (`server.py`, `client.py`) | Listo |
+| Interfaz gráfica (`interfaz.py`) | Lista |
+| Emoji de fuego al dañar un barco | Listo |
+| Sonidos (agua al fallar, explosión al acertar) y música (`sonidos.py`) | Listos |
 
-## Estructura del proyecto
+## Cómo ejecutarlo
+
+Requiere Python 3.6 o superior con **tkinter**.
+
+- Windows y Mac: viene con Python (en Windows, al instalar desde python.org marca "tcl/tk and IDLE").
+- Linux (Debian/Ubuntu): `sudo apt install python3-tk`
 
 ```
-ProyectoJuego/
-├── juego.py        # Punto de entrada: menú por terminal (modo local o en red)
-├── server.py       # Socket servidor TCP del Jugador 1
-├── client.py       # Conexión del Jugador 2 mediante IP y puerto
-├── game_logic.py   # Tableros 10x10, validación de barcos/disparos, CPU y protocolo de red
-├── interfaz.py     # Ventana gráfica (tkinter): logo, animaciones, colocación y batalla
-├── sonidos.py      # Efectos de sonido sintetizados y reproductor de música
-├── musica_menu.mp3    # Música al colocar barcos (Drunken Sailor)
-├── musica_batalla.mp3 # Música de la batalla
-├── docs/           # Diagramas actualizados (UML, flujo, etc.)
-├── BITACORA_CONFLICTOS.md
-├── LICENSE
-└── README.md
+python Archivos/juego.py
 ```
 
-## Requisitos y ejecución
+Los archivos `musica_menu.mp3` y `musica_batalla.mp3` deben estar en la misma carpeta que `juego.py` (o en una subcarpeta `musica/`). Si faltan, el juego funciona igual pero sin música.
 
-- Python 3.8 o superior con `tkinter` (viene incluido en Python para Windows y Mac).
-- En Linux (Debian/Ubuntu) puede faltar: `sudo apt install python3-tk`.
-- No hay que instalar librerías externas.
+Menú:
 
-```bash
-python juego.py
-```
+| Nombre del Jugador ||
+|---|---|
+1. Modo local (contra la CPU)
+2. Modo en red: crear partida (Jugador 1). Se muestra tu IP y el puerto (por defecto 5000).
+3. Modo en red: unirse a partida (Jugador 2). Escribe la IP del Jugador 1 y el puerto.
+4. Salir
 
-**Modo en red (dos computadoras en la misma red):**
-
-1. El Jugador 1 elige la opción 2 en la terminal. El programa muestra su IP y el puerto (por defecto 5000).
-2. El Jugador 2 elige la opción 3 e ingresa esa IP y el puerto.
-3. Al conectarse, se abre la ventana del juego en ambas computadoras.
-
-Para probar en una sola computadora, usa dos terminales y la IP `127.0.0.1`. Si el firewall bloquea la conexión, hay que permitir Python en el puerto elegido.
+Las dos computadoras deben estar en la misma red y el puerto no debe estar bloqueado por el firewall.
 
 ## Cómo se juega
 
-1. **Colocar barcos:** haz clic en tu tablero para colocar cada barco (Porta aviones 5, Acorazado 4, Crucero 3, Submarino 3, Destructor 2). Con `R` o clic derecho lo rotas; "Deshacer" quita el último y "Al azar" coloca toda la flota. Al terminar, pulsa "¡Listo!".
-2. **Batalla:** cuando ambos jugadores están listos, se dispara haciendo clic en el tablero de la derecha. El Jugador 1 empieza y los turnos se alternan.
-3. **Símbolos:** casilla roja con fuego = tocado, punto blanco con onda = agua, barco rojo oscuro con X = hundido.
-4. **Paneles de flota:** debajo de cada tablero se ve qué barcos siguen a flote y cuáles fueron hundidos.
-5. **Sonido:** la tecla `M` o el botón "Sonido" lo activan o silencian. En modo local, "Nueva partida" reinicia con barcos nuevos.
-6. Gana quien hunda primero toda la flota rival. Al final, en modo local, se revela la flota de la CPU.
+- Cada jugador tiene una flota de 5 barcos: Portaaviones (5 casillas), Acorazado (4), Crucero (3), Submarino (3) y Destructor (2).
+- Colocas tu flota con clic (tecla **R** para rotar), con **Deshacer**, **Al azar** y **¡Listo!** para empezar.
+- En tu turno haces clic en el tablero rival. Si aciertas, el barco muestra fuego y suena una explosión; si fallas, suena agua.
+- Gana quien hunda primero toda la flota del rival.
 
-### Efectos de sonido
+## Estructura del repositorio
 
-Los sonidos (sonar de inicio, cañonazo, agua, explosión, hundimiento, colocar, error, victoria y derrota) se **generan por código** en `sonidos.py`: la primera vez se crean como `.wav` en la carpeta temporal del sistema. Se reproducen con `winsound` en Windows, `afplay` en Mac y `paplay`/`aplay` en Linux. Si el equipo no tiene cómo reproducir audio, el juego funciona igual en silencio. Para escucharlos todos: `python sonidos.py`.
+```
+Archivos/
+├── client.py           Servidor del modo en red (Jugador 1)
+├── crear_ejecatuble.py Ayuda a crear el ejecutable del juego (.exe y contiene todo)
+├── game_logic.py       Reglas del juego (tableros, disparos, CPU, conexión)
+├── inicio.py           Interfaz de inicio del ejecutable
+├── interfaz.py         Ventana del juego (tkinter)
+├── juego.py            Punto de entrada: menú por terminal
+├── sonidos.py          Efectos de sonido y música
+├── musica_batalla.mp3  Musica al estar jugando (Disparos)
+├── musica_menu.mp3     Musica al estar posicionadno los barcos
+├── server.py           Cliente del modo en red (Jugador 2)
+└── sonidos.py          Efectos de sonido y música
+Diagramas/              Diagramas arquitectónico y funcional
+Pruebas/                Pruebas de cada parte de game_logic.py
+BITACORA_CONFLICTOS.md
+LICENSE
+README.md
+```
 
-### Música (opcional)
+## Declaración de autoría
 
-Coloca estos archivos en la carpeta del proyecto (o en una subcarpeta `musica/`), en formato `.mp3`, `.wav` o `.m4a`:
-
-| Archivo | Cuándo suena |
+| Archivo | Autor(es) |
 |---|---|
-| `musica_menu` | En bucle mientras colocas tus barcos (y mientras esperas al rival en red) |
-| `musica_batalla` | En bucle durante toda la batalla (se apaga al terminar la partida) |
+| `game_logic.py`, `juego.py` | José Cañizares, con Claude (Anthropic) |
+| `interfaz.py`, `sonidos.py` | Víctor Paez, con Claude (optimización, interfaz y sonido) |
+| `server.py` y `client.py` | César Alcocer |
+| Diagramas | Hechos entre todos; el borrador del funcional con ayuda de Claude |
+| README, LICENSE, bitácora | José Cañizares |
 
-La música suena al 30 % de volumen para no tapar los efectos; se cambia con `VOLUMEN_MUSICA` en `sonidos.py`. Si no están, el juego funciona igual. La tecla `M` también silencia la música de la batalla.
+## Licencia
 
-La música se apaga siempre al cerrar el juego, aunque se cierre de golpe (Cmd+Q / "Salir de Python", cerrar la terminal o el botón de detener del editor). Para eso, cada canción se reproduce junto a un pequeño **guardián** (un comando de `sh`) que revisa cada 0,2 segundos si Python sigue abierto y, si no, apaga la canción.
+Este proyecto se distribuye bajo la licencia **MIT** (ver el archivo `LICENSE`).
 
-## Compatibilidad (macOS y pantallas pequeñas)
+## Librerías utilizadas y sus licencias
 
-- **Tamaño de la ventana:** el juego mide la altura de la pantalla y achica los tableros y el logo si hace falta (por ejemplo en laptops de 1366×768). Luego fija el tamaño exacto de la ventana y la centra, porque en macOS podía abrirse encogida.
-- **Botones:** en macOS los botones normales de tkinter ignoran el color de fondo y el texto blanco quedaba invisible. Por eso los botones están hechos con etiquetas (`BotonPlano`), que sí muestran el azul y se iluminan al pasar el mouse.
-- **Nombres en el panel:** el ancho de cada nombre se mide con la fuente real del sistema para que no se pegue a sus cuadritos, y el portaaviones se muestra como "Porta aviones". Por dentro conserva su nombre original para que el modo en red siga funcionando.
-- **Cierre:** Cmd+Q y el menú "Salir de Python" cierran el juego igual que el botón X, apagando la música y las animaciones.
+Solo se usa la biblioteca estándar de Python (licencia PSF). No se instala nada de terceros.
 
-## Declaración de Autoría
-
-Este proyecto fue diseñado y desarrollado por los integrantes del equipo listados arriba como parte de la asignatura [NOMBRE DE LA ASIGNATURA], en [INSTITUCIÓN]. El código fuente fue **generado con inteligencia artificial (Claude, de Anthropic)** a partir de las indicaciones del equipo, que lo probó y decidió cada cambio. El material de terceros (herramientas de IA, música) se indica con su fuente y alcance:
-
-- Consulta la sección **Créditos** al final de este archivo.
-
-## Licenciamiento Open Source
-
-El código de este repositorio se distribuye bajo la **licencia MIT** (ver archivo [LICENSE](LICENSE)). Esto permite usar, copiar, modificar y distribuir el software, siempre que se conserve el aviso de copyright y la licencia.
-
-### Librerías utilizadas y sus licencias
-
-Todas son parte de la biblioteca estándar de Python.
-
-| Librería | Uso en el proyecto | Licencia |
-|---|---|---|
-| `tkinter` | Ventana gráfica, animaciones y clics del mouse (`interfaz.py`) | PSF License |
-| `socket` | Comunicación TCP entre jugadores (`server.py`, `client.py`) | PSF License |
-| `threading`, `queue` | Escuchar la red sin congelar la ventana (`interfaz.py`) | PSF License |
-| `json` | Formato de los mensajes de red | PSF License |
-| `random` | Colocación aleatoria de barcos e IA de la CPU | PSF License |
-| `string` | Letras de las filas del tablero | PSF License |
-| `wave`, `array`, `math` | Síntesis y escritura de los efectos de sonido (`sonidos.py`); `math` también para las olas y animaciones | PSF License |
-| `subprocess`, `shutil`, `tempfile`, `os`, `sys` | Guardar y reproducir los sonidos según el sistema operativo | PSF License |
-| `winsound`, `ctypes` | Reproducir sonidos y música en Windows | PSF License |
-| `atexit` | Apagar la música al cerrar el programa | PSF License |
-| `time` | Sincronizar animaciones con los mensajes de red | PSF License |
-
-Python se distribuye bajo la [PSF License](https://docs.python.org/3/license.html), una licencia permisiva compatible con la licencia MIT. El proyecto no depende de librerías externas.
+| Librería | Para qué se usa |
+|---|---|
+| `tkinter` | Ventana del juego |
+| `socket`, `json` | Conexión TCP y mensajes del modo en red |
+| `random`, `string` | Flota al azar, disparos de la CPU, letras del tablero |
+| `threading`, `queue` | Recibir mensajes de red sin congelar la ventana |
+| `wave`, `array`, `math` | Generar los efectos de sonido por código |
+| `subprocess` | Llamar al reproductor de audio del sistema (winsound, afplay, paplay, aplay, ffplay, según el sistema) |
 
 ## Créditos
 
-- **Código de terceros:** no se copiaron fragmentos de código de otros proyectos.
-- **Librerías:** solo la biblioteca estándar de Python (ver la tabla de arriba), bajo PSF License.
-- **Uso de IA (generado con IA):** el código del proyecto fue **generado con Claude (Anthropic)**, una herramienta de inteligencia artificial:
-    - `game_logic.py`, `server.py`, `client.py` y `juego.py`: lógica del juego, conexión en red y menú.
-    - `interfaz.py`: ventana gráfica, logo animado, barcos dibujados, animaciones de disparo, paneles de flota, estadísticas y arreglos para macOS.
-    - `sonidos.py`: los 11 efectos de sonido sintetizados, el reproductor de música, el control de volumen y el guardián que apaga la música al cerrar.
-    - La simplificación posterior del código (sintaxis más sencilla, comentarios en español y menos líneas), este `README.md`, el `LICENSE` y los ejemplos de la bitácora.
-    - El equipo definió los requisitos, probó el juego en sus computadoras, reportó los problemas, eligió la música y decidió cada cambio.
-- **Recursos visuales:** el logo, los barcos, el ícono de la ventana y las animaciones se dibujan con `tkinter` (formas y colores definidos en el propio código). No se usan imágenes, íconos ni fuentes de terceros.
-- **Sonidos:** sintetizados por el propio código (`sonidos.py`). No se usan archivos de audio de terceros.
-- **Música:** `musica_menu.mp3` = "Drunken Sailor" (versión de The Irish Rovers); `musica_batalla.mp3` = [nombre y autor de la canción épica]. Son grabaciones con derechos de autor de sus dueños, usadas solo con fines educativos; no forman parte de la licencia MIT del código. [Completar la fuente de cada archivo.]
-- **Diagramas:** [indicar con qué herramienta se hicieron, por ejemplo draw.io, y quién los elaboró].
+**Código de terceros:** ninguno, aparte de lo generado con IA (abajo).
+
+**Uso de inteligencia artificial:** se usó Claude (Anthropic) para:
+
+- Creación por partes del código, junto con comentarios y explicación de su función. 
+- Explicar la lógica en lecciones y guiar su reescritura, probar el modo en red y preparar borradores de README, bitácora y diagrama funcional.
+- Optimizar el código y agregar la interfaz gráfica y el sonido (`juego.py`, `interfaz.py`, `sonidos.py`)
+**Decisiones del equipo:** incorporar los cambios pedidos por un profesor (emoji de fuego al dañar un barco y sonidos al disparar).
+
+**Recursos audio:**
+
+- Las músicas utilizadas estan libre de Copyright
+
+## Bitácora de gestión de conflictos
+
+Ver `BITACORA_CONFLICTOS.md`.
