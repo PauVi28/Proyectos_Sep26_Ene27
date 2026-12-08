@@ -35,7 +35,6 @@ R_INVALIDO = "invalido"
 def dentro_del_tablero(fila, col):
     return 0 <= fila < TAMANO and 0 <= col < TAMANO
 
-
 def parsear_coordenada(texto):
     """Convierte 'B5' en (fila, col) = (1, 4). Devuelve None si es inválida."""
     texto = texto.strip().upper().replace(" ", "")
@@ -47,10 +46,8 @@ def parsear_coordenada(texto):
         return None
     return fila, col
 
-
 def nombre_coordenada(fila, col):
     return f"{LETRAS[fila]}{col + 1}"
-
 
 class Tablero:
     """Tablero propio: guarda los barcos y recibe los disparos del rival."""
