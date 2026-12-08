@@ -1,0 +1,18 @@
+{
+  "capitanes": {
+    "Cliente": {
+      "victorias": 0,
+      "derrotas": 1,
+      "barcos_hundidos": 3,
+      "medallas": [],
+      "historial": [
+        {
+          "fecha": "2026-12-06T23:24:03",
+          "resultado": "Derrota",
+          "modo": "LAN"
+        }
+      ],
+      "torneos_ganados": 0
+    }
+  }
+}
