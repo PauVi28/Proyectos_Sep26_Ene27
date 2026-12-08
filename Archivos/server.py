@@ -2,13 +2,11 @@
 
 Jugador 1 (anfitrión): abre un socket servidor TCP y espera al Jugador 2.
 """
-
 import socket
 
 from game_logic import Conexion
 
 PUERTO_POR_DEFECTO = 5000
-
 
 def obtener_ip_local():
     """IP de la red local para que el Jugador 2 sepa a dónde conectarse."""
@@ -20,7 +18,6 @@ def obtener_ip_local():
         return "127.0.0.1"
     finally:
         s.close()
-
 
 def iniciar_servidor(puerto=PUERTO_POR_DEFECTO, host="0.0.0.0", cancelar=None):
     """Bloquea hasta que un cliente se conecta. Devuelve una Conexion.
