@@ -151,8 +151,9 @@ sprites_celdas = {
 }
 
 # La casilla neutral permite ver la arena debajo.
-sprites_celdas[1].set_alpha(100)
-
+sprites_celdas[1].set_alpha(150)
+sprites_celdas[2].set_alpha(200)
+sprites_celdas[3].set_alpha(200)
 
 # ===== SKINS =====
 def cargar_skin(nombre):
