@@ -12,9 +12,9 @@ using namespace std;
 // Lista enlazada de partidas, lectura de registros.csv, ordenamiento, busqueda
 // y escritura de ranking.csv.
 
-// ---------------------------------------------------------------
+
 // LISTA ENLAZADA
-// ---------------------------------------------------------------
+
 
 // Inserta una copia de la partida AL FINAL de la lista. O(1): se usa el puntero a la cola.
 void insertarAlFinal(Lista& lista, const Partida& nueva) {
@@ -68,9 +68,9 @@ static void recalcularCola(Lista& lista) {
     }
 }
 
-// ---------------------------------------------------------------
+
 // LECTURA DE registros.csv  (<fstream> + <sstream>)
-// ---------------------------------------------------------------
+
 
 static string quitarEspacios(const string& texto) {
 
@@ -227,9 +227,9 @@ bool leerRegistros(const string& ruta, Lista& lista, int& leidas, int& validas) 
     return true;
 }
 
-// ---------------------------------------------------------------
+
 // PROCESAMIENTO
-// ---------------------------------------------------------------
+
 
 // Lista nueva solo con victorias, dejando el menor tiempo de cada (apodo, nivel).
 // Por cada registro recorre la lista de mejores: O(n * g), g = grupos distintos.
@@ -354,9 +354,9 @@ void ordenarPorMerge(Lista& lista) {
     recalcularCola(lista);
 }
 
-// ---------------------------------------------------------------
+
 // SALIDA Y BUSQUEDA
-// ---------------------------------------------------------------
+
 
 bool escribirRanking(const Lista& ranking, const string& ruta) {
 
