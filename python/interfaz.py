@@ -1,28 +1,28 @@
-import pygame
+import pygame # componente de videojuegos ayuda a la formacion de botones paginas pantallas etc
 
 from logica import VIDAS_POR_NIVEL
 
 # Tamano de la ventana en pixeles. Cada nivel tiene un tamano de matriz distinto
 # (7x7, 9x9, 11x11), asi que el tamano de cada celda se calcula: VENTANA // n.
-VENTANA = 640
+VENTANA = 640 #  pixeles es decir como el tamnio de lo que es la venta que se presenta
 
 # Colores de las casillas del mapa
-COLORES = {
-    0: (200, 245, 200),  # Pasillo
+COLORES = {                # ROJO VERDE Y AZUL 
+    0: (200, 245, 200),  # Pasillo      
     1: (60, 60, 60),     # Pared
     2: (255, 220, 0),    # Llave
     3: (0, 180, 0)       # Puerta
 }
 
 AZUL = (15, 80, 100)        # Jugador
-BLANCO = (255, 255, 255)
+BLANCO = (255, 255, 255)   # Jugador lo mismo colores por grduacion numeroligca
 NEGRO = (0, 0, 0)
 ROJO = (200, 30, 30)        # Monstruo
 AMARILLO = (255, 220, 0)    # Menus: negro, amarillo y blanco
 
 # Fuentes para escribir texto en la ventana
 pygame.font.init()
-FUENTE_TITULO = pygame.font.SysFont(None, 52)
+FUENTE_TITULO = pygame.font.SysFont(None, 52) 
 FUENTE = pygame.font.SysFont(None, 32)
 FUENTE_MEDIA = pygame.font.SysFont(None, 28)
 FUENTE_PEQUENA = pygame.font.SysFont(None, 24)
