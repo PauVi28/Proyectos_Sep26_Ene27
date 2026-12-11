@@ -27,21 +27,21 @@ struct Lista {
 
 #include <string>
 
-// ---------------------------------------------------------------
+
 // Funciones implementadas en ranking.cpp
-// ---------------------------------------------------------------
+
 enum class Algoritmo { INSERCION, MERGE };
 
-// --- Lista enlazada ---------------------------------------------------------
+//  Lista enlazada
 void insertarAlFinal(Lista& lista, const Partida& nueva);   // O(1) gracias a la cola
 void liberarLista(Lista& lista);                            // O(n): delete de cada nodo
 
-// --- Entrada (registros.csv) -------------------------------------------------
+// --- Entrada (registros.csv) 
 // Devuelve false si no se puede abrir el archivo.
 // leidas = lineas de datos leidas (sin encabezado ni vacias); validas = las que entran a la lista.
 bool leerRegistros(const std::string& ruta, Lista& lista, int& leidas, int& validas);
 
-// --- Procesamiento -----------------------------------------------------------
+// --- Procesamiento
 // Lista nueva con la mejor victoria de cada (apodo, nivel). No modifica la original.
 Lista filtrarMejoresVictorias(const Lista& origen);
 
@@ -49,7 +49,7 @@ Lista filtrarMejoresVictorias(const Lista& origen);
 void ordenarPorInsercion(Lista& lista);   // O(n^2) peor/promedio, O(n) mejor
 void ordenarPorMerge(Lista& lista);       // O(n log n) en todos los casos
 
-// --- Salida ------------------------------------------------------------------
+// --- Salida 
 // ranking.csv: encabezado  nivel,posicion,apodo,tiempo   (posicion reinicia en 1 en cada nivel)
 bool escribirRanking(const Lista& ranking, const std::string& ruta);
 
