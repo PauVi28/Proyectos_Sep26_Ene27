@@ -65,9 +65,9 @@ def dibujar_boton(pantalla, rectangulo, texto, relleno=None, color_texto=BLANCO)
     pantalla.blit(imagen, (x, y))
 
 
-# ---------------------------------------------------------------------------
+
 # MENU PRINCIPAL con el ranking
-# ---------------------------------------------------------------------------
+
 
 def dibujar_menu(pantalla, nivel_ranking, ranking, aviso=""):
     """
@@ -122,9 +122,9 @@ def dibujar_menu(pantalla, nivel_ranking, ranking, aviso=""):
     texto_centrado(pantalla, "1 2 3: nivel   F: buscar jugador   Enter: jugar   Esc: salir", FUENTE_PEQUENA, BLANCO, 615)
 
 
-# ---------------------------------------------------------------------------
+
 # BUSQUEDA de un jugador (la hace el motor de C++, resultados en busqueda.csv)
-# ---------------------------------------------------------------------------
+
 
 def dibujar_busqueda(pantalla, texto, filas, mensaje, milisegundos):
     """
@@ -168,9 +168,9 @@ def dibujar_busqueda(pantalla, texto, filas, mensaje, milisegundos):
     texto_centrado(pantalla, "Enter: buscar     Esc: volver al menu", FUENTE_PEQUENA, BLANCO, 615)
 
 
-# ---------------------------------------------------------------------------
+
 # PANTALLA DEL APODO con los controles
-# ---------------------------------------------------------------------------
+
 
 def dibujar_pantalla_apodo(pantalla, apodo, error, milisegundos):
     """Pide el apodo y muestra los controles y el objetivo del juego."""
@@ -218,9 +218,9 @@ def dibujar_pantalla_apodo(pantalla, apodo, error, milisegundos):
     dibujar_boton(pantalla, BOTON_EMPEZAR, "EMPEZAR", AMARILLO, NEGRO)
 
 
-# ---------------------------------------------------------------------------
+
 # JUEGO
-# ---------------------------------------------------------------------------
+
 
 def dibujar(pantalla, mapa, jugador, monstruos, tiene_llave, nivel, segundos, vidas, mensaje):
     """Dibuja el laberinto, el jugador, los monstruos y los textos."""
