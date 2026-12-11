@@ -38,3 +38,5 @@ Durante la conexión, en las dos interfaces hay botones 😀 😂 😎 😮 👏
 Haz clic en cualquier momento, incluso si no es tu turno. La reacción aparece
 con el número del remitente en la pantalla del otro jugador. No interrumpe
 las jugadas ni el resultado. Se requiere esta versión actualizada en ambas VM.
+
+All Rights Reserved 2026.
