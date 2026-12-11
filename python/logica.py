@@ -14,9 +14,9 @@ MOVIMIENTOS = [[-1, 0], [1, 0], [0, -1], [0, 1]]
 # Vidas con las que empieza el jugador en cada nivel
 VIDAS_POR_NIVEL = 3
 
-# ---------------------------------------------------------------------------
+
 # Los tres niveles (Figura 1 de la Fase 2)
-# ---------------------------------------------------------------------------
+
 
 NIVEL_1 = {
     "mapa": [
@@ -102,9 +102,9 @@ def dentro_del_mapa(mapa, fila, columna):
     return True
 
 
-# ---------------------------------------------------------------------------
+
 # Jugador
-# ---------------------------------------------------------------------------
+
 
 def intentar_mover(mapa, jugador, direccion, tiene_llave):
     """
@@ -165,9 +165,9 @@ def llego_a_la_puerta(mapa, jugador, tiene_llave):
     return mapa[jugador[0]][jugador[1]] == 3 and tiene_llave == True
 
 
-# ---------------------------------------------------------------------------
+
 # Pila para deshacer
-# ---------------------------------------------------------------------------
+
 
 def crear_estado(mapa, jugador, tiene_llave, monstruos):
     """
@@ -195,9 +195,9 @@ def crear_estado(mapa, jugador, tiene_llave, monstruos):
     return estado
 
 
-# ---------------------------------------------------------------------------
+
 # Monstruos: persecucion con BFS
-# ---------------------------------------------------------------------------
+
 
 def paso_bfs(mapa, origen, destino):
     """
@@ -263,9 +263,9 @@ def mover_monstruos(mapa, monstruos, jugador):
     return nuevos
 
 
-# ---------------------------------------------------------------------------
+
 # Colisiones
-# ---------------------------------------------------------------------------
+
 
 def hay_colision(jugador_antes, jugador, monstruos_antes, monstruos):
     """
