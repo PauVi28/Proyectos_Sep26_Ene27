@@ -12,7 +12,7 @@ from logica import (VIDAS_POR_NIVEL, cargar_nivel, intentar_mover, recoger_llave
                     quitar_llave_del_mapa, llego_a_la_puerta, crear_estado, mover_monstruos,
                     hay_colision)
 
-# ---------------------------------------------------------------------------
+
 # COMUNICACION PYTHON <-> CSV <-> C++ (Version 1.0)
 #
 #   Python guarda y CIERRA registros.csv  ->  subprocess.run(motor)  ->  C++ escribe ranking.csv
@@ -21,7 +21,7 @@ from logica import (VIDAS_POR_NIVEL, cargar_nivel, intentar_mover, recoger_llave
 #   registros.csv : apodo,nivel,resultado,tiempo      (lo escribe Python, lo lee C++)
 #   ranking.csv   : nivel,posicion,apodo,tiempo       (lo escribe C++, lo lee Python)
 #   busqueda.csv  : mismo formato que ranking.csv     (solo las coincidencias)
-# ---------------------------------------------------------------------------
+
 
 CARPETA_PYTHON = os.path.dirname(os.path.abspath(__file__))
 CARPETA_CPP = os.path.join(os.path.dirname(CARPETA_PYTHON), "cpp_datos")
@@ -193,9 +193,9 @@ def buscar_jugador(apodo):
     return filas, ""
 
 
-# ---------------------------------------------------------------------------
+
 # Historial de partidas: guardar en registros.csv y pedir el ranking
-# ---------------------------------------------------------------------------
+
 
 ENCABEZADO = "apodo,nivel,resultado,tiempo\n"
 
@@ -353,9 +353,8 @@ def preparar_nivel(numero):
     return mapa, jugador, monstruos, tiene_llave, pila, inicio
 
 
-# ---------------------------------------------------------------------------
+
 # Variables del juego
-# ---------------------------------------------------------------------------
 
 # estado = la pantalla en la que esta el programa:
 #   "menu"            menu principal con el ranking
@@ -403,7 +402,7 @@ while ejecutando:
         if evento.type == pygame.QUIT:
             ejecutando = False
 
-        # ------------------------- MENU PRINCIPAL -------------------------
+        # -------------- MENU PRINCIPAL -------------------------
         elif estado == "menu":
 
             # Cambiar el nivel del ranking
@@ -425,7 +424,7 @@ while ejecutando:
             elif tecla_pulsada(evento, [pygame.K_ESCAPE]) or clic_en(evento, BOTON_SALIR):
                 ejecutando = False
 
-        # ------------------------- BUSCAR JUGADOR -------------------------
+        # ------------------------- BUSCAR JUGADOR ----------------------
         elif estado == "buscar":
 
             if tecla_pulsada(evento, [pygame.K_ESCAPE]):
@@ -442,7 +441,7 @@ while ejecutando:
                 elif len(texto_busqueda) < 20 and evento.unicode != "" and evento.unicode.isprintable():
                     texto_busqueda = texto_busqueda + evento.unicode
 
-        # ------------------------- PANTALLA DEL APODO -------------------------
+        # ------------------------- PANTALLA DEL APODO --------------------
         elif estado == "apodo":
 
             if tecla_pulsada(evento, [pygame.K_ESCAPE]):
@@ -474,7 +473,7 @@ while ejecutando:
                         apodo = apodo + evento.unicode
                         error_apodo = ""
 
-        # ------------------------- JUGANDO -------------------------
+        # ------------------------- JUGANDO --------------
         elif estado == "jugando":
 
             if evento.type == pygame.KEYDOWN:
@@ -551,7 +550,7 @@ while ejecutando:
                                     record = mejor_tiempo(nivel)
                                     estado = "game_over"
 
-        # ------------------------- PERDIO UNA VIDA -------------------------
+        # --------------- PERDIO UNA VIDA -------------------------
         elif estado == "atrapado":
 
             if tecla_pulsada(evento, TECLAS_CONFIRMAR) or clic_en(evento, BOTON_CENTRO):
@@ -569,7 +568,7 @@ while ejecutando:
                 mensaje = ""
                 estado = "jugando"
 
-        # ------------------------- GANO EL NIVEL -------------------------
+        # -------------- GANO EL NIVEL -------------------------
         elif estado == "nivel_completo":
 
             if tecla_pulsada(evento, TECLAS_CONFIRMAR) or clic_en(evento, BOTON_CENTRO):
@@ -580,7 +579,7 @@ while ejecutando:
                 mensaje = ""
                 estado = "jugando"
 
-        # ------------------------- SE QUEDO SIN VIDAS / GANO TODO -------------------------
+        # --------------- SE QUEDO SIN VIDAS / GANO TODO -------------------------
         elif estado == "game_over" or estado == "final":
 
             # Boton de la izquierda: reiniciar TODO el juego desde el nivel 1
@@ -597,9 +596,9 @@ while ejecutando:
                 ranking = obtener_ranking(nivel_ranking)
                 estado = "menu"
 
-    # ---------------------------------------------------------------------
+    
     # Dibujar la pantalla que corresponda
-    # ---------------------------------------------------------------------
+   
     if estado == "menu":
         dibujar_menu(pantalla, nivel_ranking, ranking, ultimo_error)
 
