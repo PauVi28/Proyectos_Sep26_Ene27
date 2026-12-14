@@ -74,6 +74,13 @@ Si `g++` no se reconoce, se puede usar el de CLion con su ruta completa, por eje
 & "C:\Program Files\JetBrains\CLion 2026.2.3.1\bin\mingw\bin\g++.exe" -std=c++11 -static-libgcc -static-libstdc++ main.cpp ranking.cpp -o build/ranking.exe
 ```
 
+**Importante:** con el g++ de CLion, `ranking.exe` necesita el archivo `libwinpthread-1.dll` en la misma carpeta.
+Si el ranking no se abre o sale un error que nombra esa DLL, cópiala desde la carpeta `bin\mingw\bin\` de CLion a `cpp_datos\build\`:
+
+```powershell
+Copy-Item "C:\Program Files\JetBrains\CLion 2026.2.3.1\bin\mingw\bin\libwinpthread-1.dll" build\
+```
+
 `main.cpp` busca el historial en `../../python_juego/historial.csv`, por eso el programa se ejecuta desde `cpp_datos/build/`.
 Para ver el ranking en la consola: `cd build` y luego `.\ranking.exe`.
 
@@ -149,7 +156,7 @@ Los integrantes del equipo declaramos que este proyecto integrador fue desarroll
 
 | Herramienta | Para qué se usó |
 |---|---|
-| Claude (Anthropic) | Ayuda para estructurar, escribir, simplificar, probar y explicar el código en Python (lógica e interfaz gráfica) y en C++ (listas enlazadas, ranking, Bubble Sort y pila); para ajustar imágenes de la interfaz con Pillow (quitar fondos, armar el fondo de la partida y las insignias de sonido) y para redactar la documentación, incluidos este README y la Bitácora de Gestión de Conflictos a partir de los hechos que el equipo contó. El equipo revisó el trabajo, probó el funcionamiento de la interfaz y pidió ajustes y simplificaciones para entender mejor el código. |
+| Claude (Anthropic) | Ayuda para estructurar, escribir, simplificar, probar y explicar el código en Python (lógica e interfaz gráfica) y en C++ (listas enlazadas, ranking, Bubble Sort y pila); para ajustar imágenes de la interfaz con Pillow (quitar fondos, armar el fondo de la partida y las insignias de sonido); y para hacer un primer borrador de la documentación (este README, los manuales de usuario y técnico con sus capturas y diagramas, la Bitácora de Gestión de Conflictos y las reflexiones finales), a partir del código y de los hechos y decisiones que el equipo contó. El equipo decidió el contenido, revisó y corrigió cada documento, reescribió partes con sus propias palabras, probó el funcionamiento del juego y pidió ajustes y simplificaciones para entender mejor el código. |
 | ChatGPT (OpenAI) | Generar los diseños de la interfaz gráfica |
 | Gemini (Google) | Quitar el fondo de imágenes y diseñar el panel de victorias y empate |
 | Canva | Montar las piezas de cada pantalla (fondos, botones, personajes) y cambiar textos |
