@@ -63,3 +63,15 @@ void mostrarRanking(Nodo* cabeza) {
         actual = actual->siguiente;
     }
 }
+Nodo* buscarJugador(Nodo* cabeza, string nombre) {
+    Nodo* actual = cabeza;
+
+    while (actual != NULL) {
+        if (actual->dato.jugador1 == nombre || actual->dato.jugador2 == nombre) {
+            return actual;
+        }
+        actual = actual->siguiente;
+    }
+
+    return NULL;
+}
