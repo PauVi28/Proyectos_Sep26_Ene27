@@ -1,0 +1,3 @@
+g++ main.cpp ranking.cpp -o programa.exe
+.\programa.exe
+.
